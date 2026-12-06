@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?xml-stylesheet type="text/xsl" href="special-use-domain-names.xsl"?>
+<registry xmlns="http://www.iana.org/assignments" id="special-use-domain-names">
+  <title>Special-Use Domain Names</title>
+  <updated>2026-05-22</updated>
+  <registry id="special-use-domain">
+    <title>Special-Use Domain Names</title>
+    <record date="2023-05-10">
+      <name>alt.</name>
+      <xref type="rfc" data="rfc9476"/>
+    </record>
+    <record date="2021-09-21">
+      <name>eap-noob.arpa. (DEPRECATED)</name>
+      <xref type="rfc" data="rfc9140"/>
+    </record>
+    <record>
+      <name>localhost.</name>
+      <xref type="rfc" data="rfc6761"/>
+    </record>
+  </registry>
+</registry>

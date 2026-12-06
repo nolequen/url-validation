@@ -1,0 +1,41 @@
+name: Data release
+
+on:
+  pull_request:
+    types: [ closed ]
+    branches: [ master ]
+
+permissions:
+  contents: read
+
+jobs:
+  tag:
+    if: >-
+      vars.DATA_RELEASES == 'true' &&
+      github.event.pull_request.merged == true &&
+      contains(github.event.pull_request.labels.*.name, 'data-update')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+      - id: tag
+        run: |
+          tag="v$(sed -n 's/^version=//p' gradle.properties)"
+          git tag "$tag"
+          git push origin "$tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: tag
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release.yml
+    with:
+      ref: ${{ needs.tag.outputs.tag }}
+      automatic: true
+    secrets: inherit

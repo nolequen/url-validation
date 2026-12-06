@@ -1,0 +1,11 @@
+# Changelog
+
+## 0.1.0 - unreleased
+
+A rewrite in Kotlin under the coordinates `dev.upwake:url-validation`; the API of the former Java library is not kept.
+
+- Validation results with violations: component, stable code, message, arguments and position.
+- RFC 3986 and RFC 3987 parser, UTS #46 IDNA, NFC and Punycode on Unicode 18.0.0 data.
+- Presets `RFC3986`, `WEB` and `INTERNAL` with per-setting overrides, Kotlin DSL and Java builder, custom rules.
+- Bundled IANA data: TLD list, Special-Use Domain Names, URI Schemes, IPv4 and IPv6 Special-Purpose Address registries.
+- SSRF-safe host checks, including numeric IPv4 forms and IPv6 addresses that embed IPv4.

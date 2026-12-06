@@ -1,0 +1,8 @@
+.gradle/
+gradle_build/
+
+.idea/
+
+/build/
+/build-logic/build/
+out/

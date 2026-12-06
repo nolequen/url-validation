@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<registry xmlns="http://www.iana.org/assignments" id="iana-ipv4-special-registry">
+  <title>IPv4 Special-Purpose Address Space</title>
+  <updated>2025-10-09</updated>
+  <registry id="iana-ipv4-special-registry-1">
+    <record>
+      <address>127.0.0.0/8</address>
+      <name>Loopback</name>
+      <global>False<xref type="note" data="1"/></global>
+    </record>
+    <record>
+      <address>192.0.0.170/32, 192.0.0.171/32</address>
+      <name>NAT64/DNS64 Discovery</name>
+      <global>False</global>
+    </record>
+    <record>
+      <address>192.88.99.0/24</address>
+      <name>Deprecated (6to4 Relay Anycast)</name>
+      <termination>2015-03</termination>
+      <global></global>
+    </record>
+  </registry>
+</registry>

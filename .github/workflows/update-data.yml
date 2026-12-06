@@ -1,0 +1,76 @@
+name: Update data
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: data-update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - run: ./gradlew updateIanaData
+      - id: changes
+        run: |
+          if git diff --quiet -- src/main/resources; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.changes.outputs.changed == 'true'
+        name: Bump the patch version and add a changelog section
+        run: |
+          current=$(sed -n 's/^version=//p' gradle.properties)
+          IFS=. read -r major minor patch <<< "$current"
+          next="$major.$minor.$((patch + 1))"
+          sed -i "s/^version=.*/version=$next/" gradle.properties
+          {
+            printf '## %s - %s\n\n' "$next" "$(date -u +%Y-%m-%d)"
+            cat build/data-update/summary.md
+            printf '\n'
+          } > build/data-update/section.md
+          awk 'NR == FNR { section = section $0 "\n"; next } !done && /^## / { printf "%s", section; done = 1 } { print }' \
+            build/data-update/section.md CHANGELOG.md > build/data-update/CHANGELOG.md
+          mv build/data-update/CHANGELOG.md CHANGELOG.md
+          echo "NEXT_VERSION=$next" >> "$GITHUB_ENV"
+      - if: steps.changes.outputs.changed == 'true'
+        name: Push the data-update branch and open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bot="41898282+github-actions[bot]@users.noreply.github.com"
+          open_pr=$(gh pr list --head data-update --state open --json number --jq '.[].number')
+          if [ -n "$open_pr" ] && git fetch origin data-update && git log --format=%ae origin/master..FETCH_HEAD | grep -qvxF "$bot"; then
+            echo "::notice::The open data-update pull request has commits by people, for example a classification; it is not overwritten"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "$bot"
+          git checkout -B data-update
+          git add src/main/resources gradle.properties CHANGELOG.md
+          git commit -m "update IANA data for $NEXT_VERSION"
+          git push --force origin data-update
+          title="Update IANA data ($NEXT_VERSION)"
+          if [ -n "$open_pr" ]; then
+            gh pr edit data-update --title "$title" --body-file build/data-update/summary.md
+          else
+            gh label create data-update --color 0e8a16 --description "Automatic IANA data update" --force
+            gh pr create --head data-update --base master --title "$title" --body-file build/data-update/summary.md --label data-update
+          fi
+          gh workflow run ci.yml --ref data-update

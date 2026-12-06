@@ -1,0 +1,29 @@
+# Source: https://www.iana.org/assignments/iana-ipv6-special-registry/iana-ipv6-special-registry.xml
+# Updated: 2025-10-09
+# SHA-256: 660acf0201b462b8d820605ba1cb20c4ed216acd883ee4a55a17453d73d4c3aa
+# License: CC0 1.0 (IANA and IETF joint statement, https://www.iana.org/help/licensing-terms)
+::1/128	false	Loopback Address
+::/128	false	Unspecified Address
+::ffff:0:0/96	false	IPv4-mapped Address
+64:ff9b::/96	true	IPv4-IPv6 Translat.
+64:ff9b:1::/48	false	IPv4-IPv6 Translat.
+100::/64	false	Discard-Only Address Block
+100:0:0:1::/64	false	Dummy IPv6 Prefix
+2001::/23	false	IETF Protocol Assignments
+2001::/32	n/a	TEREDO
+2001:1::1/128	true	Port Control Protocol Anycast
+2001:1::2/128	true	Traversal Using Relays around NAT Anycast
+2001:1::3/128	true	DNS-SD Service Registration Protocol Anycast
+2001:2::/48	false	Benchmarking
+2001:3::/32	true	AMT
+2001:4:112::/48	true	AS112-v6
+2001:10::/28		Deprecated (previously ORCHID)
+2001:20::/28	true	ORCHIDv2
+2001:30::/28	true	Drone Remote ID Protocol Entity Tags (DETs) Prefix
+2001:db8::/32	false	Documentation
+2002::/16	n/a	6to4
+2620:4f:8000::/48	true	Direct Delegation AS112 Service
+3fff::/20	false	Documentation
+5f00::/16	false	Segment Routing (SRv6) SIDs
+fc00::/7	false	Unique-Local
+fe80::/10	false	Link-Local Unicast

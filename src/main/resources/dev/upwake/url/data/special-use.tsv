@@ -1,0 +1,46 @@
+# Source: https://www.iana.org/assignments/special-use-domain-names/special-use-domain-names.xml
+# Updated: 2026-05-22
+# SHA-256: 2659dec6fdb0377ba1f12d7418eb34e38b312e5f739574aeb868e00e1bcdf1e4
+# License: CC0 1.0 (IANA and IETF joint statement, https://www.iana.org/help/licensing-terms)
+alt	active
+6tisch.arpa	active
+eap.arpa	active
+eap-noob.arpa	deprecated
+home.arpa	active
+10.in-addr.arpa	active
+254.169.in-addr.arpa	active
+16.172.in-addr.arpa	active
+17.172.in-addr.arpa	active
+18.172.in-addr.arpa	active
+19.172.in-addr.arpa	active
+20.172.in-addr.arpa	active
+21.172.in-addr.arpa	active
+22.172.in-addr.arpa	active
+23.172.in-addr.arpa	active
+24.172.in-addr.arpa	active
+25.172.in-addr.arpa	active
+26.172.in-addr.arpa	active
+27.172.in-addr.arpa	active
+28.172.in-addr.arpa	active
+29.172.in-addr.arpa	active
+30.172.in-addr.arpa	active
+31.172.in-addr.arpa	active
+170.0.0.192.in-addr.arpa	active
+171.0.0.192.in-addr.arpa	active
+168.192.in-addr.arpa	active
+8.e.f.ip6.arpa	active
+9.e.f.ip6.arpa	active
+a.e.f.ip6.arpa	active
+b.e.f.ip6.arpa	active
+ipv4only.arpa	active
+resolver.arpa	active
+service.arpa	active
+example	active
+example.com	active
+example.net	active
+example.org	active
+invalid	active
+local	active
+localhost	active
+onion	active
+test	active

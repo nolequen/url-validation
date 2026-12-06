@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<registry xmlns="http://www.iana.org/assignments" id="iana-ipv6-special-registry">
+  <title>IPv6 Special-Purpose Address Space</title>
+  <updated>2025-10-09</updated>
+  <registry id="iana-ipv6-special-registry-1">
+    <record>
+      <address>::ffff:0:0/96</address>
+      <name>IPv4-mapped Address</name>
+      <global>False</global>
+    </record>
+    <record>
+      <address>2001::/32</address>
+      <name>TEREDO</name>
+      <global>N/A<xref type="note" data="2"/></global>
+    </record>
+    <record>
+      <address>2002::/16 </address>
+      <name>6to4</name>
+      <global>N/A</global>
+    </record>
+  </registry>
+</registry>

@@ -1,0 +1,23 @@
+#input	commons	ours	category	reason
+https://user@example.com/	valid	invalid	intended	WEB forbids user information
+https://user:pass@example.com/	valid	invalid	intended	WEB forbids user information
+https://10.0.0.1/	valid	invalid	intended	WEB allows only globally reachable IP literals
+https://127.0.0.1/	valid	invalid	intended	WEB allows only globally reachable IP literals
+https://192.168.1.1/	valid	invalid	intended	WEB allows only globally reachable IP literals
+https://169.254.169.254/	valid	invalid	intended	WEB allows only globally reachable IP literals
+https://0.0.0.0/	valid	invalid	intended	WEB allows only globally reachable IP literals
+https://[::1]/	valid	invalid	intended	WEB allows only globally reachable IP literals
+https://[::ffff:127.0.0.1]/	valid	invalid	intended	IPv4-mapped address embeds loopback
+http://１２７．０．０．１/	valid	invalid	intended	a numeric IPv4 form after UTS #46 mapping is never a domain
+http://127。0。0。1/	valid	invalid	intended	a numeric IPv4 form after UTS #46 mapping is never a domain
+http://[::ffff:7f00:1]/	valid	invalid	intended	IPv4-mapped address embeds loopback
+http://[64:ff9b::7f00:1]/	valid	invalid	intended	NAT64 address embeds loopback
+http://[64:ff9b:1:7f00:0:100::]/	valid	invalid	intended	local-use NAT64 prefix is not globally reachable
+http://[2002:7f00:1::]/	valid	invalid	intended	6to4 address embeds loopback
+http://[fec0::1]/	valid	invalid	intended	deprecated site-local address is not globally reachable
+https://good.com@evil.com/	valid	invalid	intended	WEB forbids user information
+https://example.com:0/	valid	invalid	intended	WEB allows ports 1-65535
+https://example.com:/	valid	invalid	intended	WEB forbids an empty port
+https://example.com/?a[0]=1	valid	invalid	intended	brackets in the query need the LENIENT character set
+https://example.com/é	invalid	valid	intended	WEB allows IRI characters (RFC 3987)
+https://example.com/a//b	invalid	valid	intended	RFC 3986 allows empty path segments; Commons needs ALLOW_2_SLASHES

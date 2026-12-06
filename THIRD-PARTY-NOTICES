@@ -1,0 +1,80 @@
+Third-party notices for url-validation
+======================================
+
+1. Unicode data
+---------------
+
+The file dev/upwake/url/data/unicode.bin in the library jar is generated from
+the following files of the Unicode Character Database and UTS #46, version 18.0.0
+(https://www.unicode.org/Public/18.0.0/):
+
+  idna/IdnaMappingTable.txt
+  ucd/UnicodeData.txt
+  ucd/DerivedNormalizationProps.txt
+  ucd/extracted/DerivedBidiClass.txt
+  ucd/extracted/DerivedJoiningType.txt
+  ucd/extracted/DerivedCombiningClass.txt
+  ucd/extracted/DerivedGeneralCategory.txt
+
+The repository also contains the Unicode conformance test files
+src/test/resources/unicode/IdnaTestV2.txt and
+src/test/resources/unicode/NormalizationTest.txt, which are not part of the jar.
+
+These files are covered by the following license:
+
+UNICODE LICENSE V3
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright © 1991-2026 Unicode, Inc.
+
+NOTICE TO USER: Carefully read the following legal agreement. BY
+DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of data files and any associated documentation (the "Data Files") or
+software and any associated documentation (the "Software") to deal in the
+Data Files or Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, and/or sell
+copies of the Data Files or Software, and to permit persons to whom the
+Data Files or Software are furnished to do so, provided that either (a)
+this copyright and permission notice appear with all copies of the Data
+Files or Software, or (b) this copyright and permission notice appear in
+associated Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall
+not be used in advertising or otherwise to promote the sale, use or other
+dealings in these Data Files or Software without prior written
+authorization of the copyright holder.
+
+2. IANA protocol registries
+---------------------------
+
+The files dev/upwake/url/data/tlds.tsv, special-use.tsv, uri-schemes.tsv,
+ipv4-special.tsv and ipv6-special.tsv in the library jar are generated from:
+
+  https://data.iana.org/TLD/tlds-alpha-by-domain.txt
+  https://www.iana.org/assignments/special-use-domain-names/
+  https://www.iana.org/assignments/uri-schemes/
+  https://www.iana.org/assignments/iana-ipv4-special-registry/
+  https://www.iana.org/assignments/iana-ipv6-special-registry/
+
+IANA and the IETF Trust affirm that any applicable rights they may have in the
+protocol registries are subject to the Creative Commons CC0 1.0 dedication
+(https://creativecommons.org/publicdomain/zero/1.0/legalcode). See the joint
+statement at https://www.iana.org/help/licensing-terms.

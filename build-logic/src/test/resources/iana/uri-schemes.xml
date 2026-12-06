@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<registry xmlns="http://www.iana.org/assignments" id="uri-schemes">
+  <title>Uniform Resource Identifier (URI) Schemes</title>
+  <updated>2026-11-30</updated>
+  <registry id="uri-schemes-1">
+    <title>Uniform Resource Identifier (URI) Schemes</title>
+    <record date="2015-01-14">
+      <value>https</value>
+      <template>prov/https</template>
+      <status>Permanent</status>
+    </record>
+    <record>
+      <value>shttp (OBSOLETE)</value>
+      <status>Historical</status>
+    </record>
+    <record>
+      <value>ms-settings</value>
+      <status>Provisional</status>
+    </record>
+  </registry>
+  <registry id="ipn-scheme-uri-allocator-identifiers">
+    <record>
+      <value>&gt;=4294967296</value>
+    </record>
+  </registry>
+</registry>

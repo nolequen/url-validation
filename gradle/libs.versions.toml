@@ -1,5 +1,6 @@
 [versions]
 kotlin = "2.5.0"
+kotlin-stdlib = "2.3.21"
 junit = "6.1.3"
 
 [libraries]

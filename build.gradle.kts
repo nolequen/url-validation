@@ -1,4 +1,5 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 plugins {
     alias(libs.plugins.kotlin.jvm)
@@ -12,8 +13,13 @@ plugins {
 
 kotlin {
     explicitApi()
+    coreLibrariesVersion =
+        libs.versions.kotlin.stdlib
+            .get()
     compilerOptions {
         jvmTarget = JvmTarget.JVM_17
+        apiVersion = KotlinVersion.KOTLIN_2_3
+        languageVersion = KotlinVersion.KOTLIN_2_3
         freeCompilerArgs.addAll("-Xjdk-release=17", "-Xreturn-value-checker=full")
     }
 }

@@ -40,6 +40,8 @@ jobs:
           IFS=. read -r major minor patch <<< "$current"
           next="$major.$minor.$((patch + 1))"
           sed -i "s/^version=.*/version=$next/" gradle.properties
+          sed -i "s|\(implementation(\"dev\.upwake:url-validation:\)[^\"]*|\1$next|" README.md
+          grep -qF "implementation(\"dev.upwake:url-validation:$next\")" README.md
           {
             printf '## %s - %s\n\n' "$next" "$(date -u +%Y-%m-%d)"
             cat build/data-update/summary.md
@@ -63,7 +65,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "$bot"
           git checkout -B data-update
-          git add src/main/resources gradle.properties CHANGELOG.md
+          git add src/main/resources gradle.properties CHANGELOG.md README.md
           git commit -m "update IANA data for $NEXT_VERSION"
           git push --force origin data-update
           title="Update IANA data ($NEXT_VERSION)"

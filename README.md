@@ -20,7 +20,7 @@ URL validation for the JVM with reasons instead of a boolean.
 
 ```kotlin
 dependencies {
-    implementation("dev.upwake:url-validation:0.1.0")
+    implementation("dev.upwake:url-validation:0.1.1")
 }
 ```
 

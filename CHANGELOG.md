@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 - 2026-12-07
+
+- The KDoc of `IpRegistry.isGloballyReachable(Ipv6Address)` notes that `IpPolicy.globalOnly()` also rejects IPv6 addresses outside `2000::/3`, such as NAT64 `64:ff9b::/96`.
+
 ## 0.1.0 - 2026-12-06
 
 A rewrite in Kotlin under the coordinates `dev.upwake:url-validation`; the API of the former Java library is not kept.

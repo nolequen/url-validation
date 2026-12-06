@@ -1,5 +1,12 @@
 # url-validation
 
+[![CI](https://github.com/nolequen/url-validation/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/nolequen/url-validation/actions/workflows/ci.yml)
+[![Maven Central](https://img.shields.io/maven-central/v/dev.upwake/url-validation)](https://central.sonatype.com/artifact/dev.upwake/url-validation)
+[![Coverage](https://codecov.io/gh/nolequen/url-validation/branch/master/graph/badge.svg)](https://codecov.io/gh/nolequen/url-validation)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
+![Java 17+](https://img.shields.io/badge/Java-17%2B-blue)
+![Kotlin 2.2+](https://img.shields.io/badge/Kotlin-2.2%2B-7F52FF?logo=kotlin&logoColor=white)
+
 URL validation for the JVM with reasons instead of a boolean.
 
 - RFC 3986 and RFC 3987 (IRI) parsing by a hand-written linear-time parser with exact error positions.

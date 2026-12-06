@@ -33,7 +33,13 @@ public class IpRegistry private constructor(
     /** Whether [address] is globally reachable according to the narrowest range containing it. */
     public fun isGloballyReachable(address: Ipv4Address): Boolean = rangeOf(address)?.global ?: true
 
-    /** Whether [address] is globally reachable; addresses outside `2000::/3` that no range covers are not. */
+    /**
+     * Whether [address] is globally reachable according to the narrowest range containing it; addresses outside
+     * `2000::/3` that no range covers are not.
+     *
+     * [IpPolicy.globalOnly][dev.upwake.url.host.IpPolicy.globalOnly] is stricter: it rejects every IPv6 address outside
+     * `2000::/3`, so NAT64 `64:ff9b::/96` is reachable here but not allowed there.
+     */
     public fun isGloballyReachable(address: Ipv6Address): Boolean = rangeOf(address)?.global ?: true
 
     internal fun isGlobalUnicast(address: Ipv6Address): Boolean = globalUnicast.contains(address)

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 - unreleased
+## 0.1.0 - 2026-12-06
 
 A rewrite in Kotlin under the coordinates `dev.upwake:url-validation`; the API of the former Java library is not kept.
 

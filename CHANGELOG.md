@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Behavior change: `Preset.INTERNAL` accepts any syntactically valid TLD (`TldPolicy.anySyntactic()`) instead of IANA TLDs only, so private TLDs such as `.srv`, `.corp` or `.lan` pass. For the former check, set `domain { it.tlds(Tlds.iana()) }`.
+
 ## 0.1.1 - 2026-12-07
 
 - The KDoc of `IpRegistry.isGloballyReachable(Ipv6Address)` notes that `IpPolicy.globalOnly()` also rejects IPv6 addresses outside `2000::/3`, such as NAT64 `64:ff9b::/96`.

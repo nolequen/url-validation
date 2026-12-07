@@ -221,6 +221,7 @@ public class DomainPolicy private constructor(
                 }
                 Preset.INTERNAL -> {
                     builder.syntax = HostSyntax.LDH_UNDERSCORE
+                    builder.tlds = TldPolicy.anySyntactic()
                     builder.singleLabel = Allowance.ALLOWED
                     registry.names().forEach { name ->
                         val allowed = registry.entry(name)?.internalAllowed ?: true

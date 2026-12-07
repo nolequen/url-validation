@@ -1,8 +1,10 @@
 package dev.upwake.url
 
+import dev.upwake.url.data.Tlds
 import dev.upwake.url.host.HostSyntax
 import dev.upwake.url.host.IpPolicy
 import dev.upwake.url.host.PortRange
+import dev.upwake.url.host.TldPolicy
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.assertThatThrownBy
 import org.junit.jupiter.api.Test
@@ -42,6 +44,9 @@ class UrlPolicyTest {
                 it.domain.singleLabel
             },
         ).containsExactly(Allowance.ALLOWED, Allowance.FORBIDDEN, Allowance.ALLOWED)
+        assertThat(
+            listOf(rfc, web, internal).map { it.domain.tlds },
+        ).containsExactly(TldPolicy.none(), TldPolicy.of(Tlds.iana()), TldPolicy.anySyntactic())
         assertThat(listOf(rfc, web, internal).map { it.zoneId }).containsOnly(Allowance.FORBIDDEN)
     }
 

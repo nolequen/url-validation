@@ -48,6 +48,7 @@ class UrlPolicyTest {
             listOf(rfc, web, internal).map { it.domain.tlds },
         ).containsExactly(TldPolicy.none(), TldPolicy.of(Tlds.iana()), TldPolicy.anySyntactic())
         assertThat(listOf(rfc, web, internal).map { it.zoneId }).containsOnly(Allowance.FORBIDDEN)
+        assertThat(listOf(rfc, web, internal).map { it.path }).containsOnly(Presence.OPTIONAL)
     }
 
     @Test
@@ -56,6 +57,7 @@ class UrlPolicyTest {
             urlPolicy(Preset.WEB) {
                 schemes("https")
                 port(Presence.REQUIRED)
+                path(Presence.FORBIDDEN)
                 rule { emptyList() }
             }
 

@@ -106,8 +106,8 @@ arguments for your own or localized messages and a span in the input. `Validatio
 
 `RFC3986` checks syntax only and does not tell whether a URL is safe to fetch. Every setting can be changed with
 `UrlPolicy.builder(preset)` or `urlPolicy(preset) { ... }`, including authority rules per scheme, IANA-registered schemes
-only, each special-use entry or category, IP categories and CIDR lists, port ranges, empty path segments, the strict or
-lenient character set of the query and fragment, and the UTS #46 flags.
+only, each special-use entry or category, IP categories and CIDR lists, port ranges, path presence, empty path segments,
+the strict or lenient character set of the query and fragment, and the UTS #46 flags.
 
 ## Differences from Apache Commons Validator
 

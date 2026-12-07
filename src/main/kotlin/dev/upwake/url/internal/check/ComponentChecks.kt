@@ -182,8 +182,14 @@ internal class PathCheck(
 ) : ComponentCheck {
     override fun check(url: ParsedUrl): List<Violation> {
         val path = url.path
-        val violations = ArrayList<Violation>()
+        if (policy.path == Presence.REQUIRED && path.text.isEmpty()) {
+            return listOf(violation(Component.PATH, StandardCode.PATH_REQUIRED, "A path is required", path.span))
+        }
         val args = mapOf("value" to path.text)
+        if (policy.path == Presence.FORBIDDEN && path.text.isNotEmpty()) {
+            return listOf(violation(Component.PATH, StandardCode.PATH_FORBIDDEN, "A path is not allowed", path.span, args))
+        }
+        val violations = ArrayList<Violation>()
         if (policy.pathAboveRoot == Allowance.FORBIDDEN && climbsAboveRoot(path.text)) {
             violations +=
                 violation(Component.PATH, StandardCode.PATH_ABOVE_ROOT, "The path climbs above the root with '..'", path.span, args)

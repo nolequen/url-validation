@@ -50,6 +50,8 @@ public class UrlPolicy private constructor(
     /** Whether an empty port (`host:`) is allowed. */
     public val emptyPort: Allowance = builder.emptyPort
 
+    public val path: Presence = builder.path
+
     /** Whether `..` segments may climb above the root of the path. */
     public val pathAboveRoot: Allowance = builder.pathAboveRoot
 
@@ -86,6 +88,7 @@ public class UrlPolicy private constructor(
             port,
             portRanges,
             emptyPort,
+            path,
             pathAboveRoot,
             emptySegments,
             query,
@@ -103,9 +106,9 @@ public class UrlPolicy private constructor(
         "UrlPolicy(maxLength=$maxLength, iri=$iri, schemes=$schemes, authorityRules=$authorityRules, " +
             "defaultAuthority=$defaultAuthority, userInfo=$userInfo, hostTypes=$hostTypes, zoneId=$zoneId, " +
             "hostPercentEncoding=$hostPercentEncoding, numericIpv4=$numericIpv4, domain=$domain, ip=$ip, port=$port, " +
-            "portRanges=$portRanges, emptyPort=$emptyPort, pathAboveRoot=$pathAboveRoot, emptySegments=$emptySegments, " +
-            "query=$query, queryCharacters=$queryCharacters, fragment=$fragment, fragmentCharacters=$fragmentCharacters, " +
-            "rules=${rules.size})"
+            "portRanges=$portRanges, emptyPort=$emptyPort, path=$path, pathAboveRoot=$pathAboveRoot, " +
+            "emptySegments=$emptySegments, query=$query, queryCharacters=$queryCharacters, fragment=$fragment, " +
+            "fragmentCharacters=$fragmentCharacters, rules=${rules.size})"
 
     /**
      * Builds a [UrlPolicy]. Every setter returns this builder, so calls chain in Java; in Kotlin use [urlPolicy].
@@ -126,6 +129,7 @@ public class UrlPolicy private constructor(
         internal var port: Presence = Presence.OPTIONAL
         internal var portRanges: List<PortRange> = listOf(PortRange.of(1, 65535))
         internal var emptyPort: Allowance = Allowance.FORBIDDEN
+        internal var path: Presence = Presence.OPTIONAL
         internal var pathAboveRoot: Allowance = Allowance.FORBIDDEN
         internal var emptySegments: Allowance = Allowance.ALLOWED
         internal var query: Allowance = Allowance.ALLOWED
@@ -151,6 +155,7 @@ public class UrlPolicy private constructor(
             port = policy.port
             portRanges = policy.portRanges
             emptyPort = policy.emptyPort
+            path = policy.path
             pathAboveRoot = policy.pathAboveRoot
             emptySegments = policy.emptySegments
             query = policy.query
@@ -231,6 +236,9 @@ public class UrlPolicy private constructor(
 
         @IgnorableReturnValue
         public fun emptyPort(value: Allowance): Builder = apply { emptyPort = value }
+
+        @IgnorableReturnValue
+        public fun path(value: Presence): Builder = apply { path = value }
 
         @IgnorableReturnValue
         public fun pathAboveRoot(value: Allowance): Builder = apply { pathAboveRoot = value }

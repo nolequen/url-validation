@@ -72,8 +72,8 @@ public enum class Preset {
     WEB,
 
     /**
-     * Internal services: `http` and `https`, DNS names with underscores, IANA and custom TLDs, single-label names,
-     * special-use names and any IP literals.
+     * Internal services: `http` and `https`, DNS names with underscores, any syntactically valid TLD,
+     * single-label names, special-use names and any IP literals.
      */
     INTERNAL,
     ;

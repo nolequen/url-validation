@@ -53,6 +53,9 @@ public sealed interface ValidationResult<out T : Any> {
 
         override val isValid: Boolean get() = false
 
+        /** The messages of all violations joined with `"; "`, for example `A port is required; Unknown top-level domain 'srv'`. */
+        public val message: String get() = joinMessages(violations)
+
         override fun valueOrNull(): Nothing? = null
 
         override fun orThrow(): Nothing = throw InvalidUrlException(violations)
@@ -67,17 +70,14 @@ public sealed interface ValidationResult<out T : Any> {
 
 /**
  * Thrown by [ValidationResult.orThrow] for an invalid value.
+ * The message joins the messages of all violations, as [ValidationResult.Invalid.message] does.
  */
 public class InvalidUrlException(
     violations: List<Violation>,
-) : IllegalArgumentException(message(violations)) {
+) : IllegalArgumentException(joinMessages(violations)) {
     /** All violations of the failed validation. */
     public val violations: List<Violation> = violations.frozenList()
-
-    private companion object {
-        fun message(violations: List<Violation>): String {
-            val first = violations.firstOrNull()?.toString() ?: "no violations"
-            return if (violations.size > 1) "$first (and ${violations.size - 1} more)" else first
-        }
-    }
 }
+
+private fun joinMessages(violations: List<Violation>): String =
+    if (violations.isEmpty()) "no violations" else violations.joinToString("; ") { it.message }

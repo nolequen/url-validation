@@ -201,6 +201,14 @@ public class StandardCode private constructor(
         @JvmField
         public val PATH_EMPTY_SEGMENT: StandardCode = code("path.empty_segment")
 
+        /** A path is required. */
+        @JvmField
+        public val PATH_REQUIRED: StandardCode = code("path.required")
+
+        /** A path is not allowed. Arguments: `value` (path). */
+        @JvmField
+        public val PATH_FORBIDDEN: StandardCode = code("path.forbidden")
+
         /** Non-ASCII characters (IRI) are not allowed. Arguments: `value` (code point as `U+XXXX`). */
         @JvmField
         public val IRI_NOT_ALLOWED: StandardCode = code("iri.not_allowed")

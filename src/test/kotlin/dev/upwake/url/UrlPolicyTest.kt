@@ -43,6 +43,7 @@ class UrlPolicyTest {
             },
         ).containsExactly(Allowance.ALLOWED, Allowance.FORBIDDEN, Allowance.ALLOWED)
         assertThat(listOf(rfc, web, internal).map { it.zoneId }).containsOnly(Allowance.FORBIDDEN)
+        assertThat(listOf(rfc, web, internal).map { it.path }).containsOnly(Presence.OPTIONAL)
     }
 
     @Test
@@ -51,6 +52,7 @@ class UrlPolicyTest {
             urlPolicy(Preset.WEB) {
                 schemes("https")
                 port(Presence.REQUIRED)
+                path(Presence.FORBIDDEN)
                 rule { emptyList() }
             }
 

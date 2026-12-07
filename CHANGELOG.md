@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `UrlPolicy.Builder.path(Presence)` requires or forbids a path, with the violation codes `path.required` and `path.forbidden`.
+
 ## 0.1.1 - 2026-12-07
 
 - The KDoc of `IpRegistry.isGloballyReachable(Ipv6Address)` notes that `IpPolicy.globalOnly()` also rejects IPv6 addresses outside `2000::/3`, such as NAT64 `64:ff9b::/96`.

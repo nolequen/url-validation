@@ -322,6 +322,22 @@ class UrlValidatorTest {
     }
 
     @Test
+    fun `path presence is configurable`() {
+        val required = UrlValidator(urlPolicy(Preset.WEB) { path(Presence.REQUIRED) })
+        val forbidden = UrlValidator(urlPolicy(Preset.WEB) { path(Presence.FORBIDDEN) })
+
+        val violation = required.validate("https://example.com").violations.single()
+
+        assertThat(violation.code).isEqualTo(StandardCode.PATH_REQUIRED)
+        assertThat(violation.span).isEqualTo(Span(19, 19))
+        assertThat(codes(required, "https://example.com/")).isEmpty()
+        assertThat(codes(forbidden, "http://example.com:8080")).isEmpty()
+        assertThat(codes(forbidden, "http://example.com:8080?q")).isEmpty()
+        assertThat(codes(forbidden, "http://example.com:8080/")).containsExactly("path.forbidden")
+        assertThat(codes(forbidden, "http://example.com:8080/x")).containsExactly("path.forbidden")
+    }
+
+    @Test
     fun `empty segments, query and fragment can be forbidden`() {
         val validator =
             UrlValidator(

@@ -270,11 +270,17 @@ class UrlValidatorTest {
     }
 
     @Test
-    fun `or throw reports the first violation and the count`() {
+    fun `invalid message joins the messages of all violations`() {
+        val result = web.validate("ftp://user@example.com/") as ValidationResult.Invalid
+
+        assertThat(result.message).isEqualTo("Scheme 'ftp' is not allowed; User information is not allowed")
+    }
+
+    @Test
+    fun `or throw uses the joined messages`() {
         assertThatThrownBy { web.validate("ftp://user@example.com/").orThrow() }
             .isInstanceOf(InvalidUrlException::class.java)
-            .hasMessageContaining("scheme.not_allowed")
-            .hasMessageContaining("and 1 more")
+            .hasMessage("Scheme 'ftp' is not allowed; User information is not allowed")
     }
 
     @Test

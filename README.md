@@ -82,7 +82,8 @@ Parts work on their own: `DomainValidator`, `Ipv4Address.parse`, `Ipv6Address.pa
 `Punycode`, `Tlds`, `IpRegistry`.
 
 Every violation has a component, a stable code (`StandardCode`, or `CustomCode` for your rules), an English message,
-arguments for your own or localized messages and a span in the input.
+arguments for your own or localized messages and a span in the input. `ValidationResult.Invalid.message` and the message of
+`InvalidUrlException` join the messages of all violations with `"; "`.
 
 ## Presets
 

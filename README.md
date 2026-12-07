@@ -94,7 +94,7 @@ arguments for your own or localized messages and a span in the input. `Validatio
 | Host names | RFC 3986 reg-name | DNS name, IDN by UTS #46 | DNS name, IDN, underscores |
 | Percent-encoding in the host | allowed | forbidden | forbidden |
 | Numeric IPv4 forms (`127.1`) | pass as reg-name | forbidden | forbidden |
-| TLD | not checked | IANA | IANA and your own; single-label names allowed |
+| TLD | not checked | IANA | any syntactically valid; single-label names allowed |
 | Special-use names (`localhost`, `test`, `onion`...) | not checked | names that do not resolve in public DNS are forbidden | allowed |
 | IP literals | any | globally reachable only | any |
 | IPvFuture, zone id | IPvFuture allowed, zone id not | forbidden | forbidden |

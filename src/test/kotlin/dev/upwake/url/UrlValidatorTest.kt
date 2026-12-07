@@ -117,6 +117,7 @@ class UrlValidatorTest {
             "http://10.0.0.1/",
             "http://[::1]/",
             "http://gs-1.mercury.sj/",
+            "http://gs-1.mercury.sj.srv:19100",
             "http://service.local/",
             "http://example.com/../a",
         ],
@@ -130,7 +131,7 @@ class UrlValidatorTest {
         delimiter = '|',
         value = [
             "http://user:pass@localhost/|userinfo.password_forbidden",
-            "http://gs-1.mercury.sj.srv/|domain.tld_unknown",
+            "http://gs-1.mercury.sj.s-v/|domain.tld_unknown",
             "http://127.1/|host.numeric_ipv4",
             "ftp://localhost/|scheme.not_allowed",
         ],
@@ -143,7 +144,7 @@ class UrlValidatorTest {
     }
 
     @Test
-    fun `custom tlds make internal hosts valid`() {
+    fun `custom tlds restrict internal hosts`() {
         val validator =
             UrlValidator(
                 urlPolicy(Preset.INTERNAL) {
@@ -157,6 +158,7 @@ class UrlValidatorTest {
             )
 
         assertThat(validator.isValid("http://gs-1.mercury.sj.srv/")).isTrue()
+        assertThat(codes(validator, "http://gs-1.mercury.sj.lan/")).containsExactly("domain.tld_unknown")
     }
 
     @Test

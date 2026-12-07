@@ -3,6 +3,7 @@
 ## Unreleased
 
 - `ValidationResult.Invalid.message` joins the messages of all violations with `"; "`. The message of `InvalidUrlException` is now this text instead of the first violation with its component, code and span.
+- Behavior change: `Preset.INTERNAL` accepts any syntactically valid TLD (`TldPolicy.anySyntactic()`) instead of IANA TLDs only, so private TLDs such as `.srv`, `.corp` or `.lan` pass. For the former check, set `domain { it.tlds(Tlds.iana()) }`.
 
 ## 0.1.1 - 2026-12-07
 

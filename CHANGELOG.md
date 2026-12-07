@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `ValidationResult.Invalid.message` joins the messages of all violations with `"; "`. The message of `InvalidUrlException` is now this text instead of the first violation with its component, code and span.
+
 ## 0.1.1 - 2026-12-07
 
 - The KDoc of `IpRegistry.isGloballyReachable(Ipv6Address)` notes that `IpPolicy.globalOnly()` also rejects IPv6 addresses outside `2000::/3`, such as NAT64 `64:ff9b::/96`.

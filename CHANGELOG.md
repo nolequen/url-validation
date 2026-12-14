@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.1 - 2026-12-14
+
+### Special-Use Domain Names
+
+- Added: `9.3.3.3.3.eth-addr.arpa`
+
+### URI Schemes
+
+- Added: `vtx`
+
+### Unclassified special-use names
+
+Add to `data/classification` before merging: `9.3.3.3.3.eth-addr.arpa`
+
 ## 0.2.0 - 2026-12-07
 
 - `ValidationResult.Invalid.message` joins the messages of all violations with `"; "`. The message of `InvalidUrlException` is now this text instead of the first violation with its component, code and span.

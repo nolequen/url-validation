@@ -1,6 +1,6 @@
 # Source: https://www.iana.org/assignments/uri-schemes/uri-schemes.xml
-# Updated: 2026-12-01
-# SHA-256: bf3d7ac3b6468a8f7de8a6884f8c74e141201c2ff0245596d7ae5ab949887abf
+# Updated: 2026-12-07
+# SHA-256: 44fe0917509d8b63152dc463bd02e0119d5f35282bb66b215073d6e14473c37b
 # License: CC0 1.0 (IANA and IETF joint statement, https://www.iana.org/help/licensing-terms)
 aaa	permanent
 aaas	permanent
@@ -431,6 +431,7 @@ vnc	permanent
 vscode	provisional
 vscode-insiders	provisional
 vsls	provisional
+vtx	provisional
 w3	provisional
 wais	historical
 wasm	provisional

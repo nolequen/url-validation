@@ -1,6 +1,6 @@
 # Source: https://www.iana.org/assignments/special-use-domain-names/special-use-domain-names.xml
-# Updated: 2026-05-22
-# SHA-256: 2659dec6fdb0377ba1f12d7418eb34e38b312e5f739574aeb868e00e1bcdf1e4
+# Updated: 2026-12-10
+# SHA-256: 8d38951eae749f2d5e3debb9d0882584e783c35878d2b560dbee534434d7d401
 # License: CC0 1.0 (IANA and IETF joint statement, https://www.iana.org/help/licensing-terms)
 alt	active
 6tisch.arpa	active
@@ -29,6 +29,7 @@ home.arpa	active
 171.0.0.192.in-addr.arpa	active
 168.192.in-addr.arpa	active
 8.e.f.ip6.arpa	active
+9.3.3.3.3.eth-addr.arpa	active
 9.e.f.ip6.arpa	active
 a.e.f.ip6.arpa	active
 b.e.f.ip6.arpa	active

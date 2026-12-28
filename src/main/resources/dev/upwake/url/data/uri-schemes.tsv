@@ -1,9 +1,10 @@
 # Source: https://www.iana.org/assignments/uri-schemes/uri-schemes.xml
-# Updated: 2026-12-01
-# SHA-256: bf3d7ac3b6468a8f7de8a6884f8c74e141201c2ff0245596d7ae5ab949887abf
+# Updated: 2026-12-18
+# SHA-256: 57f7b0cbfd6cc796654850b8819f82be5f0b512f1fb0f09982f46a6ed69dd0a5
 # License: CC0 1.0 (IANA and IETF joint statement, https://www.iana.org/help/licensing-terms)
 aaa	permanent
 aaas	permanent
+aauth	provisional
 about	permanent
 acap	permanent
 acct	permanent
@@ -296,6 +297,7 @@ mvrps	provisional
 myceta	provisional
 news	permanent
 nfs	permanent
+ngao	provisional
 ni	permanent
 nih	permanent
 nntp	permanent
@@ -399,6 +401,7 @@ teapots	provisional
 tel	permanent
 teliaeid	provisional
 telnet	permanent
+terraid	provisional
 tftp	permanent
 things	provisional
 thismessage	permanent
@@ -431,6 +434,7 @@ vnc	permanent
 vscode	provisional
 vscode-insiders	provisional
 vsls	provisional
+vtx	provisional
 w3	provisional
 wais	historical
 wasm	provisional
@@ -446,9 +450,12 @@ ws	permanent
 wss	permanent
 wtai	provisional
 wyciwyg	provisional
+xcobean	provisional
+xcolink	provisional
 xcompute	provisional
 xcon	permanent
 xcon-userid	permanent
+xcoswitch	provisional
 xfire	provisional
 xftp	provisional
 xmlrpc.beep	permanent
